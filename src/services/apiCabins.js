@@ -44,11 +44,15 @@ export const addEditCabin = async (newCabin, id) => {
     });
 
   if (storageError) {
-    await supabase.from("cabins").delete().eq("id", data.id);
     console.log(storageError);
-    throw new Error(
-      "Cabin image could not be uploaded and the cabin was not created",
-    );
+    // Only roll back a newly created cabin; never delete an existing one being edited
+    if (!id) {
+      await supabase.from("cabins").delete().eq("id", data.id);
+      throw new Error(
+        "Cabin image could not be uploaded and the cabin was not created",
+      );
+    }
+    throw new Error("Cabin image could not be uploaded");
   }
   return data;
 };

@@ -109,7 +109,7 @@ const List = ({ children, id }) => {
   );
 };
 
-const Button = ({ children, icon, onClick }) => {
+const Button = ({ children, icon, onClick, disabled }) => {
   const { close } = useContext(MenusContext);
   const handleClick = () => {
     onClick?.();
@@ -117,7 +117,7 @@ const Button = ({ children, icon, onClick }) => {
   };
   return (
     <li>
-      <StyledButton role="button" onClick={handleClick}>
+      <StyledButton role="button" onClick={handleClick} disabled={disabled}>
         {icon}
         <span>{children}</span>
       </StyledButton>

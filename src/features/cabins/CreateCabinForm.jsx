@@ -85,7 +85,7 @@ function CreateCabinForm({ cabinToEdit = {}, onCloseModal }) {
             required: "This field is required",
             min: {
               value: 1,
-              message: "capacity should be at least one",
+              message: "Price should be at least one",
             },
           })}
         />

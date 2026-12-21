@@ -160,7 +160,7 @@ export const DurationChart = ({ confirmedStays }) => {
             cy="50%"
             paddingAngle={3}
           >
-            {startDataLight.map((entry) => (
+            {data.map((entry) => (
               <Cell
                 fill={entry.color}
                 stroke={entry.color}

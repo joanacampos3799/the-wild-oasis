@@ -43,7 +43,7 @@ function CheckinBooking() {
     numGuests,
     hasBreakfast,
     numNights,
-  } = booking;
+  } = booking ?? {};
   if (isLoadingBookings || isLoadingSettings) return <Spinner />;
   function handleCheckin() {
     if (!confirmPaid) return;
@@ -92,7 +92,7 @@ function CheckinBooking() {
           id="confirm"
           disabled={confirmPaid || isCheckingIn}
         >
-          I Confirm that{guests.fullName} has paid the total amount of{" "}
+          I confirm that {guests.fullName} has paid the total amount of{" "}
           {!addBreakfast
             ? formatCurrency(totalPrice)
             : `${formatCurrency(totalPrice + breakfastPrice)} (${formatCurrency(totalPrice)} + ${formatCurrency(breakfastPrice)})`}

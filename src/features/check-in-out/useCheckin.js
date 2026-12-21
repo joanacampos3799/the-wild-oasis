@@ -16,7 +16,7 @@ export const useCheckin = () => {
     onSuccess: (data) => {
       toast.success(`Booking #${data.id} successsfully checked in`);
       queryClient.invalidateQueries({
-        active: true,
+        type: "active",
       });
       navigate("/");
     },

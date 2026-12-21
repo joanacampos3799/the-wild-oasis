@@ -14,7 +14,7 @@ function UpdateSettingsForm() {
     maxBookingLength,
     maxGuestsPerBooking,
     breakfastPrice,
-  } = settings;
+  } = settings ?? {};
   const handleUpdate = (e, field) => {
     const { value } = e.target;
     if (!value) return;

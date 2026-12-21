@@ -9,8 +9,8 @@ import Empty from "../../ui/Empty";
 export default function CabinTable() {
   const { isLoading, cabins } = useCabins();
   const [searchParams] = useSearchParams();
-  if (!cabins.length) return <Empty resource="Cabins" />;
   if (isLoading) return <Spinner />;
+  if (!cabins?.length) return <Empty resource="Cabins" />;
   const filterValue = searchParams.get("discount") || "all";
   const sortedValue = searchParams.get("sortBy") || "name-asc";
   let filteredCabins;

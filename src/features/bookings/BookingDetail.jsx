@@ -68,7 +68,7 @@ function BookingDetail() {
         )}
 
         <Modal>
-          <Modal.Open opens="delete-booking-detail">
+          <Modal.Open opens="delete-booking">
             <Button variation="danger">Delete Booking</Button>
           </Modal.Open>
           <Modal.Window name="delete-booking">

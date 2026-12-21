@@ -73,7 +73,7 @@ const SalesChart = ({ bookings, numDays }) => {
             tick={{ fill: colors.text }}
             tickLine={{ stroke: colors.text }}
           />
-          <Tooltip contentStyle={{ backgroundColour: colors.background }} />
+          <Tooltip contentStyle={{ backgroundColor: colors.background }} />
           <Area
             dataKey="totalSales"
             type="monotone"

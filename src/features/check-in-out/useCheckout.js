@@ -13,10 +13,10 @@ export const useCheckout = () => {
     onSuccess: (data) => {
       toast.success(`Booking #${data.id} successsfully checked out`);
       queryClient.invalidateQueries({
-        active: true,
+        type: "active",
       });
     },
-    onError: (err) => toast.error("There was an error checking in"),
+    onError: (err) => toast.error("There was an error checking out"),
   });
   return { isCheckingOut, checkout };
 };

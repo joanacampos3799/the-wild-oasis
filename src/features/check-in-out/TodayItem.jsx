@@ -34,7 +34,7 @@ const TodayItem = ({ stay }) => {
       <Guest>{guests.fullName}</Guest>
       <div>{numNights}</div>
       {status === "unconfirmed" && (
-        <Button size="small" variation="primary" as={Link} to={`checkin/${id}`}>
+        <Button size="small" variation="primary" as={Link} to={`/checkin/${id}`}>
           Check in
         </Button>
       )}
