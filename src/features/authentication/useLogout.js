@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 
 export const useLogout = () => {
   const queryClient = useQueryClient();
-  const navigate = useNavigate;
+  const navigate = useNavigate();
   const { mutate: logout, isPending } = useMutation({
     mutationFn: logoutApi,
     onSuccess: () => {

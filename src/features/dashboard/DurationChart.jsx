@@ -168,16 +168,16 @@ export const DurationChart = ({ confirmedStays }) => {
               />
             ))}
           </Pie>
+          <Tooltip />
+          <Legend
+            verticalAlign="middle"
+            align="right"
+            width="30%"
+            layout="vertical"
+            iconSize={15}
+            iconType="circle"
+          />
         </PieChart>
-        <Tooltip />
-        <Legend
-          verticalAlign="middle"
-          align="right"
-          width="30%"
-          layout="vertical"
-          iconSize={15}
-          iconType="circle"
-        />
       </ResponsiveContainer>
     </ChartBox>
   );
