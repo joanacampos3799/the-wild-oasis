@@ -1,6 +1,7 @@
 import toast from "react-hot-toast";
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateBookingQueries } from "./invalidateBookingQueries";
 import { deleteBooking } from "../../services/apiBookings";
 
 export const useDeleteBooking = () => {
@@ -10,9 +11,7 @@ export const useDeleteBooking = () => {
     mutationFn: (id) => deleteBooking(id),
     onSuccess: () => {
       toast.success("Booking successfully deleted");
-      queryClient.invalidateQueries({
-        queryKey: ["bookings"],
-      });
+      invalidateBookingQueries(queryClient);
     },
     onError: (err) => toast.error(err.message),
   });

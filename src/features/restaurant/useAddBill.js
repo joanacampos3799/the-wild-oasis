@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateBookingQueries } from "../bookings/invalidateBookingQueries";
 import { addRestaurantBill } from "../../services/apiRestaurant";
 
 export const useAddBill = () => {
@@ -13,10 +14,8 @@ export const useAddBill = () => {
           ? "Bill registered and added to the guest's booking"
           : "Bill registered (breakfast included, not charged)",
       );
-      queryClient.invalidateQueries({ queryKey: ["restaurant-bills"] });
-      // Booking prices and isPaid changed
-      queryClient.invalidateQueries({ queryKey: ["bookings"] });
-      queryClient.invalidateQueries({ queryKey: ["booking"] });
+      // Bills and the booking's prices/paid status changed
+      invalidateBookingQueries(queryClient);
     },
     onError: (err) => toast.error(err.message),
   });

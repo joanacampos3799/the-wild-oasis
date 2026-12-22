@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { updateBooking } from "../../services/apiBookings";
 import { useNavigate } from "react-router-dom";
+import { invalidateBookingQueries } from "../bookings/invalidateBookingQueries";
 
 export const useCheckin = () => {
   const queryClient = useQueryClient();
@@ -18,9 +19,7 @@ export const useCheckin = () => {
       }),
     onSuccess: (data) => {
       toast.success(`Booking #${data.id} successsfully checked in`);
-      queryClient.invalidateQueries({
-        type: "active",
-      });
+      invalidateBookingQueries(queryClient);
       navigate("/");
     },
     onError: (err) => toast.error("There was an error checking in"),

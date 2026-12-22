@@ -1,5 +1,6 @@
 import toast from "react-hot-toast";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { invalidateBookingQueries } from "./invalidateBookingQueries";
 import {
   checkCabinAvailability,
   createBooking,
@@ -32,9 +33,8 @@ export const useCreateBooking = () => {
     mutationFn: createBookingWithGuest,
     onSuccess: (data) => {
       toast.success(`Booking #${data.id} successfully created`);
-      queryClient.invalidateQueries({ queryKey: ["bookings"] });
+      invalidateBookingQueries(queryClient);
       queryClient.invalidateQueries({ queryKey: ["guests"] });
-      queryClient.invalidateQueries({ queryKey: ["today-activity"] });
     },
     onError: (err) => toast.error(err.message),
   });

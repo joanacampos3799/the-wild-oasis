@@ -2,8 +2,9 @@ import styled from "styled-components";
 import { format, isToday } from "date-fns";
 import {
   HiOutlineChatBubbleBottomCenterText,
+  HiOutlineArrowDownOnSquare,
+  HiOutlineArrowUpOnSquare,
   HiOutlineCheckCircle,
-  HiOutlineClock,
   HiOutlineCurrencyDollar,
   HiOutlineHomeModern,
 } from "react-icons/hi2";
@@ -102,8 +103,11 @@ const Footer = styled.footer`
   text-align: right;
 `;
 
+// Bookings checked in/out before times were recorded have no value
 const formatDateTime = (date) =>
-  date ? format(new Date(date), "MMM dd, HH:mm") : "—";
+  date
+    ? format(new Date(date), "EEE, MMM dd yyyy 'at' HH:mm")
+    : "Time not recorded";
 
 // A purely presentational component
 function BookingDataBox({ booking }) {
@@ -120,6 +124,7 @@ function BookingDataBox({ booking }) {
     observations,
     isPaid,
     amountPaid = 0,
+    status,
     checkedInAt,
     checkedOutAt,
     guests: { fullName: guestName, email, country, countryFlag, nationalID },
@@ -170,9 +175,15 @@ function BookingDataBox({ booking }) {
           {hasBreakfast ? "Yes" : "No"}
         </DataItem>
 
-        {(checkedInAt || checkedOutAt) && (
-          <DataItem icon={<HiOutlineClock />} label="Checked in / out">
-            {formatDateTime(checkedInAt)} &rarr; {formatDateTime(checkedOutAt)}
+        {status !== "unconfirmed" && (
+          <DataItem icon={<HiOutlineArrowDownOnSquare />} label="Checked in">
+            {formatDateTime(checkedInAt)}
+          </DataItem>
+        )}
+
+        {status === "checked-out" && (
+          <DataItem icon={<HiOutlineArrowUpOnSquare />} label="Checked out">
+            {formatDateTime(checkedOutAt)}
           </DataItem>
         )}
 
