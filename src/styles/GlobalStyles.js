@@ -16,6 +16,8 @@ const GlobalStyles = createGlobalStyle`
   --color-brand-900: #312e81;
 
   &,&.light-mode{
+  /* Native controls (number arrows, scrollbars, select lists) follow the theme */
+  color-scheme: light;
   /* Grey */
   --color-grey-0: #fff;
   --color-grey-50: #f9fafb;
@@ -54,6 +56,7 @@ const GlobalStyles = createGlobalStyle`
   --image-opacity: 100%;
   }
   &.dark-mode{
+  color-scheme: dark;
     --color-grey-0: #18212f;
 --color-grey-50: #111827;
 --color-grey-100: #1f2937;
@@ -186,6 +189,29 @@ img {
   filter: grayscale(var(--image-grayscale)) opacity(var(--image-opacity));
 }
 
+/* Printing: only the PrintArea (e.g. an invoice) is printed */
+.print-only {
+  display: none;
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #root {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block;
+  }
+}
 `;
 
 export default GlobalStyles;

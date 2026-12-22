@@ -11,13 +11,15 @@ import {
   HiArrowDownOnSquare,
   HiArrowUpOnSquare,
   HiEye,
+  HiPencil,
+  HiOutlineDocumentText,
   HiTrash,
 } from "react-icons/hi2";
 import { useNavigate } from "react-router-dom";
-import { useCheckout } from "../check-in-out/useCheckout";
 import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import { useDeleteBooking } from "./useDeleteBooking";
+import CreateBookingForm from "./CreateBookingForm";
 
 const Cabin = styled.div`
   font-size: 1.6rem;
@@ -47,6 +49,7 @@ const Amount = styled.div`
 `;
 
 function BookingRow({
+  booking,
   booking: {
     id: bookingId,
     created_at,
@@ -61,7 +64,6 @@ function BookingRow({
   },
 }) {
   const navigate = useNavigate();
-  const { checkout, isCheckingOut } = useCheckout();
   const { remove, isPending } = useDeleteBooking();
   const statusToTagName = {
     unconfirmed: "blue",
@@ -115,17 +117,32 @@ function BookingRow({
             {status === "checked-in" && (
               <Menus.Button
                 icon={<HiArrowUpOnSquare />}
-                onClick={() => checkout(bookingId)}
-                disabled={isCheckingOut}
+                onClick={() => navigate(`/checkout/${bookingId}`)}
               >
                 Check out
               </Menus.Button>
+            )}
+            {status === "checked-out" && (
+              <Menus.Button
+                icon={<HiOutlineDocumentText />}
+                onClick={() => navigate(`/checkout/${bookingId}`)}
+              >
+                Invoice
+              </Menus.Button>
+            )}
+            {status === "unconfirmed" && (
+              <Modal.Open opens="edit-booking">
+                <Menus.Button icon={<HiPencil />}>Edit</Menus.Button>
+              </Modal.Open>
             )}
             <Modal.Open opens="delete-booking">
               <Menus.Button icon={<HiTrash />}>Delete</Menus.Button>
             </Modal.Open>
           </Menus.List>
         </Menus.Menu>
+        <Modal.Window name="edit-booking">
+          <CreateBookingForm bookingToEdit={booking} />
+        </Modal.Window>
         <Modal.Window name="delete-booking">
           <ConfirmDelete
             resourceName="booking"

@@ -4,7 +4,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 export const useCreateCabin = () => {
   const queryClient = useQueryClient();
-  const { mutate: create, isPending: isCreating } = useMutation({
+  const { mutate: create, isLoading: isCreating } = useMutation({
     mutationFn: addEditCabin,
     onSuccess: () => {
       toast.success("New cabin successfully created");

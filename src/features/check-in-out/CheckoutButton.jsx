@@ -1,14 +1,14 @@
+import { Link } from "react-router-dom";
 import Button from "../../ui/Button";
-import { useCheckout } from "./useCheckout";
 
+// Goes to the checkout page, where any balance is paid and the invoice printed
 function CheckoutButton({ bookingId }) {
-  const { checkout, isCheckingOut } = useCheckout();
   return (
     <Button
       variation="primary"
       size="small"
-      onClick={() => checkout(bookingId)}
-      disabled={isCheckingOut}
+      as={Link}
+      to={`/checkout/${bookingId}`}
     >
       Check out
     </Button>

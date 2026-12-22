@@ -4,7 +4,7 @@ import { addEditCabin } from "../../services/apiCabins";
 
 export const useEditCabin = () => {
   const queryClient = useQueryClient();
-  const { mutate: edit, isPending: isEditing } = useMutation({
+  const { mutate: edit, isLoading: isEditing } = useMutation({
     mutationFn: ({ newCabinData, id }) => addEditCabin(newCabinData, id),
     onSuccess: () => {
       toast.success("Cabin successfully edited");

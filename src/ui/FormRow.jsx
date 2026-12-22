@@ -1,12 +1,26 @@
 import styled from "styled-components";
 
+// Label | field. The field fills the rest of the row and the error goes
+// underneath it. Rows without a label (e.g. checkboxes) use the full width.
 const StyledFormRow = styled.div`
   display: grid;
   align-items: center;
-  grid-template-columns: 24rem 1fr 1.2fr;
-  gap: 2.4rem;
+  grid-template-columns: 24rem 1fr;
+  column-gap: 2.4rem;
+  row-gap: 0.6rem;
 
   padding: 1.2rem 0;
+
+  & > *:not(label) {
+    grid-column: ${(props) => (props.$hasLabel ? "2" : "1 / -1")};
+    min-width: 0;
+  }
+
+  & input,
+  & select,
+  & textarea {
+    width: 100%;
+  }
 
   &:first-child {
     padding-top: 0;
@@ -37,7 +51,7 @@ const Error = styled.span`
 `;
 export const FormRow = ({ label, error, children }) => {
   return (
-    <StyledFormRow>
+    <StyledFormRow $hasLabel={Boolean(label)}>
       {label && <Label htmlFor={children.props.id}>{label}</Label>}
       {children}
       {error && <Error>{error}</Error>}

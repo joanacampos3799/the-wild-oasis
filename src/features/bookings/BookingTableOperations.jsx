@@ -1,10 +1,15 @@
 import SortBy from "../../ui/SortBy";
 import Filter from "../../ui/Filter";
+import styled from "styled-components";
 import TableOperations from "../../ui/TableOperations";
+
+const StyledTableOperations = styled(TableOperations)`
+  justify-content: flex-end;
+`;
 
 function BookingTableOperations() {
   return (
-    <TableOperations>
+    <StyledTableOperations>
       <Filter
         field="status"
         options={[
@@ -26,7 +31,7 @@ function BookingTableOperations() {
           { value: "totalPrice-asc", label: "Sort by amount (low first)" },
         ]}
       />
-    </TableOperations>
+    </StyledTableOperations>
   );
 }
 

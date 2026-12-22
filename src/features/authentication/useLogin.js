@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 export const useLogin = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { mutate: login, isPending } = useMutation({
+  const { mutate: login, isLoading: isPending } = useMutation({
     mutationFn: ({ email, password }) => loginApi({ email, password }),
     onSuccess: (user) => {
       queryClient.setQueryData(["user"], user.user);

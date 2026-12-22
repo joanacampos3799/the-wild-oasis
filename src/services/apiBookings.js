@@ -97,6 +97,64 @@ export async function getStaysTodayActivity() {
   return data;
 }
 
+// Upcoming/current (not checked-out) bookings of a cabin, to block their dates in the calendar
+export async function getCabinBookedRanges(cabinId) {
+  const { data, error } = await supabase
+    .from("bookings")
+    .select("id, startDate, endDate")
+    .eq("cabinId", cabinId)
+    .neq("status", "checked-out")
+    .gte("endDate", getToday())
+    .order("startDate");
+
+  if (error) {
+    console.error(error);
+    throw new Error("Cabin bookings could not be loaded");
+  }
+  return data;
+}
+
+// Throws if the cabin already has a (not checked-out) booking overlapping the given dates.
+// excludeBookingId: the booking being edited, so it doesn't conflict with itself.
+export async function checkCabinAvailability({
+  cabinId,
+  startDate,
+  endDate,
+  excludeBookingId,
+}) {
+  let query = supabase
+    .from("bookings")
+    .select("id")
+    .eq("cabinId", cabinId)
+    .neq("status", "checked-out")
+    .lt("startDate", endDate)
+    .gt("endDate", startDate);
+  if (excludeBookingId) query = query.neq("id", excludeBookingId);
+
+  const { data, error } = await query;
+
+  if (error) {
+    console.error(error);
+    throw new Error("Cabin availability could not be checked");
+  }
+  if (data.length > 0)
+    throw new Error("This cabin is already booked for the selected dates");
+}
+
+export async function createBooking(newBooking) {
+  const { data, error } = await supabase
+    .from("bookings")
+    .insert([newBooking])
+    .select()
+    .single();
+
+  if (error) {
+    console.error(error);
+    throw new Error("Booking could not be created");
+  }
+  return data;
+}
+
 export async function updateBooking(id, obj) {
   const { data, error } = await supabase
     .from("bookings")
@@ -109,6 +167,51 @@ export async function updateBooking(id, obj) {
     console.error(error);
     throw new Error("Booking could not be updated");
   }
+  return data;
+}
+
+// Guests currently staying, e.g. to charge restaurant bills to
+export async function getCheckedInBookings() {
+  const { data, error } = await supabase
+    .from("bookings")
+    .select("id, hasBreakfast, cabins(name), guests(fullName, email)")
+    .eq("status", "checked-in")
+    .order("startDate");
+
+  if (error) {
+    console.error(error);
+    throw new Error("Checked-in bookings could not be loaded");
+  }
+  return data;
+}
+
+// Checks a guest out: records the time and that the full balance was paid.
+// expectedTotal: the total the guest was shown and paid. If a bill was added
+// in the meantime, checkout stops so the new balance can be collected.
+export async function checkoutBooking({ id, expectedTotal }) {
+  const { data, error } = await supabase
+    .from("bookings")
+    .update({
+      status: "checked-out",
+      checkedOutAt: new Date().toISOString(),
+      amountPaid: expectedTotal,
+      isPaid: true,
+    })
+    .eq("id", id)
+    .eq("status", "checked-in")
+    .eq("totalPrice", expectedTotal)
+    .select()
+    .maybeSingle();
+
+  if (error) {
+    console.error(error);
+    throw new Error("Booking could not be checked out");
+  }
+  // No row matched: already checked out, or the total changed meanwhile
+  if (!data)
+    throw new Error(
+      "The booking changed (new bill or already checked out). Please review it and try again.",
+    );
   return data;
 }
 

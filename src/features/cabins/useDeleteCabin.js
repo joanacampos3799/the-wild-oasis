@@ -5,7 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 export const useDeleteCabin = () => {
   const queryClient = useQueryClient();
 
-  const { isPending, mutate: remove } = useMutation({
+  const { isLoading: isPending, mutate: remove } = useMutation({
     mutationFn: (id) => deleteCabin(id),
     onSuccess: () => {
       toast.success("Cabin successfully deleted");

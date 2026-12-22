@@ -12,11 +12,11 @@ import { useMoveBack } from "../../hooks/useMoveBack";
 import { useBooking } from "./useBooking";
 import Spinner from "../../ui/Spinner";
 import { useNavigate } from "react-router-dom";
-import { useCheckout } from "../check-in-out/useCheckout";
 import Modal from "../../ui/Modal";
 import { HiTrash } from "react-icons/hi2";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import { useDeleteBooking } from "./useDeleteBooking";
+import CreateBookingForm from "./CreateBookingForm";
 import Empty from "../../ui/Empty";
 
 const HeadingGroup = styled.div`
@@ -27,7 +27,6 @@ const HeadingGroup = styled.div`
 
 function BookingDetail() {
   const { booking, isLoading } = useBooking();
-  const { checkout, isCheckingOut } = useCheckout();
   const { remove, isPending } = useDeleteBooking();
   const moveBack = useMoveBack();
   const navigate = useNavigate();
@@ -62,12 +61,25 @@ function BookingDetail() {
           </Button>
         )}
         {booking.status === "checked-in" && (
-          <Button disabled={isCheckingOut} onClick={() => checkout(booking.id)}>
+          <Button onClick={() => navigate(`/checkout/${booking.id}`)}>
             Check out
+          </Button>
+        )}
+        {booking.status === "checked-out" && (
+          <Button onClick={() => navigate(`/checkout/${booking.id}`)}>
+            View invoice
           </Button>
         )}
 
         <Modal>
+          {booking.status === "unconfirmed" && (
+            <Modal.Open opens="edit-booking">
+              <Button variation="secondary">Edit booking</Button>
+            </Modal.Open>
+          )}
+          <Modal.Window name="edit-booking">
+            <CreateBookingForm bookingToEdit={booking} />
+          </Modal.Window>
           <Modal.Open opens="delete-booking">
             <Button variation="danger">Delete Booking</Button>
           </Modal.Open>

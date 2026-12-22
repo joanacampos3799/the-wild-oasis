@@ -14,6 +14,8 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { Toaster } from "react-hot-toast";
 import Booking from "./pages/Booking";
 import CheckIn from "./pages/CheckIn";
+import Checkout from "./pages/Checkout";
+import Restaurant from "./pages/Restaurant";
 import ProtectedRoute from "./ui/ProtectedRoute";
 import { DarkModeProvider } from "./context/DarkModeContext";
 
@@ -64,7 +66,9 @@ const App = () => {
               <Route path="bookings" element={<Bookings />} />
               <Route path="bookings/:bookingId" element={<Booking />} />
               <Route path="checkin/:bookingId" element={<CheckIn />} />
+              <Route path="checkout/:bookingId" element={<Checkout />} />
               <Route path="cabins" element={<Cabins />} />
+              <Route path="restaurant" element={<Restaurant />} />
               <Route path="users" element={<Users />} />
               <Route path="settings" element={<Settings />} />
               <Route path="account" element={<Account />} />

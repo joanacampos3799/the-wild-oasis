@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 export const useLogout = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { mutate: logout, isPending } = useMutation({
+  const { mutate: logout, isLoading: isPending } = useMutation({
     mutationFn: logoutApi,
     onSuccess: () => {
       queryClient.removeQueries();

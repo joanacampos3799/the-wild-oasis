@@ -11,7 +11,7 @@ import { guests } from "./data-guests";
 // const originalSettings = {
 //   minBookingLength: 3,
 //   maxBookingLength: 30,
-//   maxGuestsPerBooking: 10,
+//   maxGuestPerBooking: 10,
 //   breakfastPrice: 15,
 // };
 
@@ -88,6 +88,7 @@ async function createBookings() {
       cabinPrice,
       extrasPrice,
       totalPrice,
+      amountPaid: booking.isPaid ? totalPrice : 0,
       guestId: allGuestIds.at(booking.guestId - 1),
       cabinId: allCabinIds.at(booking.cabinId - 1),
       status,

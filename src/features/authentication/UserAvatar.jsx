@@ -12,9 +12,9 @@ const StyledUserAvatar = styled.div`
 
 const Avatar = styled.img`
   display: block;
-  width: 4rem;
   width: 3.6rem;
   aspect-ratio: 1;
+  flex-shrink: 0; /* keep it a circle when the header is tight */
   object-fit: cover;
   object-position: center;
   border-radius: 50%;
@@ -27,7 +27,8 @@ const UserAvatar = () => {
   return (
     <StyledUserAvatar>
       <Avatar
-        src={avatar || "default-user.jpg"}
+        // Absolute path: a relative one breaks on nested routes like /bookings/12
+        src={avatar || "/default-user.jpg"}
         alt={`Avatar of ${fullName}`}
       />
       <span>{fullName}</span>

@@ -4,7 +4,7 @@ import { updateSetting } from "../../services/apiSettings";
 
 export const useEditSetting = () => {
   const queryClient = useQueryClient();
-  const { mutate: editSetting, isPending: isEditing } = useMutation({
+  const { mutate: editSetting, isLoading: isEditing } = useMutation({
     mutationFn: updateSetting,
     onSuccess: () => {
       toast.success("Setting successfully edited");

@@ -6,11 +6,14 @@ import { useNavigate } from "react-router-dom";
 export const useCheckin = () => {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const { mutate: checkin, isPending: isCheckingIn } = useMutation({
-    mutationFn: ({ bookingId, breakfast }) =>
+  const { mutate: checkin, isLoading: isCheckingIn } = useMutation({
+    // amountPaid: the full total (incl. any breakfast added now) is paid at check-in
+    mutationFn: ({ bookingId, breakfast, amountPaid }) =>
       updateBooking(bookingId, {
         status: "checked-in",
         isPaid: true,
+        amountPaid,
+        checkedInAt: new Date().toISOString(),
         ...breakfast,
       }),
     onSuccess: (data) => {

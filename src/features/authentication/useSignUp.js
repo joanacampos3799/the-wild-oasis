@@ -3,7 +3,7 @@ import { signup as signupApi } from "../../services/apiAuth";
 import toast from "react-hot-toast";
 
 export const useSignUp = () => {
-  const { mutate: signup, isPending } = useMutation({
+  const { mutate: signup, isLoading: isPending } = useMutation({
     mutationFn: signupApi,
     onSuccess: (user) => {
       toast.success(

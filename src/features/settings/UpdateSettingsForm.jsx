@@ -12,7 +12,7 @@ function UpdateSettingsForm() {
   const {
     minBookingLength,
     maxBookingLength,
-    maxGuestsPerBooking,
+    maxGuestPerBooking,
     breakfastPrice,
   } = settings ?? {};
   const handleUpdate = (e, field) => {
@@ -45,9 +45,9 @@ function UpdateSettingsForm() {
         <Input
           type="number"
           id="max-guests"
-          defaultValue={maxGuestsPerBooking}
+          defaultValue={maxGuestPerBooking}
           disabled={isEditing}
-          onBlur={(e) => handleUpdate(e, "maxGuestsPerBooking")}
+          onBlur={(e) => handleUpdate(e, "maxGuestPerBooking")}
         />
       </FormRow>
       <FormRow label="Breakfast price">

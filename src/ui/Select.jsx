@@ -1,3 +1,4 @@
+import { forwardRef } from "react";
 import styled from "styled-components";
 
 const StyledSelect = styled.select`
@@ -14,16 +15,24 @@ const StyledSelect = styled.select`
   box-shadow: var(--shadow-sm);
 `;
 
-const Select = ({ options, value, onChange, ...props }) => {
+// forwardRef so the select can be used with react-hook-form's register()
+const Select = forwardRef(function Select(
+  { options, value, onChange, ...props },
+  ref,
+) {
   return (
-    <StyledSelect value={value} onChange={onChange} {...props}>
+    <StyledSelect ref={ref} value={value} onChange={onChange} {...props}>
       {options.map((option) => (
-        <option key={option.value} value={option.value}>
+        <option
+          key={option.value}
+          value={option.value}
+          disabled={option.disabled}
+        >
           {option.label}
         </option>
       ))}
     </StyledSelect>
   );
-};
+});
 
 export default Select;

@@ -4,7 +4,7 @@ import { updateUser } from "../../services/apiAuth";
 
 export const useUpdateUser = () => {
   const queryClient = useQueryClient();
-  const { mutate: update, isPending: isUpdating } = useMutation({
+  const { mutate: update, isLoading: isUpdating } = useMutation({
     mutationFn: updateUser,
     onSuccess: ({ user }) => {
       toast.success("User account successfully updated");

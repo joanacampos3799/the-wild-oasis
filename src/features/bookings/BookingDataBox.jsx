@@ -3,6 +3,7 @@ import { format, isToday } from "date-fns";
 import {
   HiOutlineChatBubbleBottomCenterText,
   HiOutlineCheckCircle,
+  HiOutlineClock,
   HiOutlineCurrencyDollar,
   HiOutlineHomeModern,
 } from "react-icons/hi2";
@@ -101,6 +102,9 @@ const Footer = styled.footer`
   text-align: right;
 `;
 
+const formatDateTime = (date) =>
+  date ? format(new Date(date), "MMM dd, HH:mm") : "—";
+
 // A purely presentational component
 function BookingDataBox({ booking }) {
   const {
@@ -115,6 +119,9 @@ function BookingDataBox({ booking }) {
     hasBreakfast,
     observations,
     isPaid,
+    amountPaid = 0,
+    checkedInAt,
+    checkedOutAt,
     guests: { fullName: guestName, email, country, countryFlag, nationalID },
     cabins: { name: cabinName },
   } = booking;
@@ -163,17 +170,29 @@ function BookingDataBox({ booking }) {
           {hasBreakfast ? "Yes" : "No"}
         </DataItem>
 
+        {(checkedInAt || checkedOutAt) && (
+          <DataItem icon={<HiOutlineClock />} label="Checked in / out">
+            {formatDateTime(checkedInAt)} &rarr; {formatDateTime(checkedOutAt)}
+          </DataItem>
+        )}
+
         <Price $isPaid={isPaid}>
           <DataItem icon={<HiOutlineCurrencyDollar />} label={`Total price`}>
             {formatCurrency(totalPrice)}
 
-            {hasBreakfast &&
+            {extrasPrice > 0 &&
               ` (${formatCurrency(cabinPrice)} cabin + ${formatCurrency(
                 extrasPrice
-              )} breakfast)`}
+              )} extras)`}
           </DataItem>
 
-          <p>{isPaid ? "Paid" : "Will pay at property"}</p>
+          <p>
+            {isPaid
+              ? "Paid"
+              : amountPaid > 0
+                ? `${formatCurrency(totalPrice - amountPaid)} due at checkout`
+                : "Will pay at property"}
+          </p>
         </Price>
       </Section>
 

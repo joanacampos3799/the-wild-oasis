@@ -55,9 +55,10 @@ function CheckinBooking() {
           extrasPrice: breakfastPrice,
           totalPrice: totalPrice + breakfastPrice,
         },
+        amountPaid: totalPrice + breakfastPrice,
       });
     } else {
-      checkin({ bookingId, breakfast: {} });
+      checkin({ bookingId, breakfast: {}, amountPaid: totalPrice });
     }
   }
 
